@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "stars": 5,
+    "text": "\"Taurus Organic has completely transformed my morning routine. The Ashwagandha Gold is a game-changer for my stress levels. Truly premium quality.\"",
+    "name": "John Doe",
+    "location": "From Bangalore",
+    "avatar": "https://i.pravatar.cc/150?u=john1"
+  },
+  {
+    "id": 2,
+    "stars": 5,
+    "text": "\"I love the purity of these products. The cold-pressed oils remind me of how things used to be. My family trusts Taurus Naturals completely.\"",
+    "name": "Priya Sharma",
+    "location": "From Mumbai",
+    "avatar": "https://i.pravatar.cc/150?u=priya2"
+  },
+  {
+    "id": 3,
+    "stars": 5,
+    "text": "\"The hibiscus tea is wonderfully refreshing. You can really taste the organic difference. Will definitely be reordering next month.\"",
+    "name": "Amit Patel",
+    "location": "From Ahmedabad",
+    "avatar": "https://i.pravatar.cc/150?u=amit3"
+  },
+  {
+    "id": 4,
+    "stars": 5,
+    "text": "\"Exceptional quality dry fruits! The cashews are large and crunchy, and the packaging kept everything extremely fresh.\"",
+    "name": "Sneha Reddy",
+    "location": "From Hyderabad",
+    "avatar": "https://i.pravatar.cc/150?u=sneha4"
+  },
+  {
+    "id": 5,
+    "stars": 5,
+    "text": "\"Switched to their organic jaggery powder and it's the best decision. No impurities, perfectly sweet, and melts instantly.\"",
+    "name": "Rohan Gupta",
+    "location": "From Delhi",
+    "avatar": "https://i.pravatar.cc/150?u=rohan5"
+  },
+  {
+    "id": 6,
+    "stars": 5,
+    "text": "\"The festive gift hampers were a huge hit this Diwali. Beautifully curated, healthy, and premium looking. Great job Taurus!\"",
+    "name": "Meera Iyer",
+    "location": "From Chennai",
+    "avatar": "https://i.pravatar.cc/150?u=meera6"
+  }
+]

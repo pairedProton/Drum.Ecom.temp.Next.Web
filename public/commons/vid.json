@@ -1,0 +1,28 @@
+{
+  "vids": [
+    {
+      "id": 1,
+      "title": "Hibiscus Tea",
+      "price": 349.0,
+      "mrp": 449.0,
+      "discount": 12,
+      "vid": "https://www.pexels.com/download/video/34799727/"
+    },
+    {
+      "id": 2,
+      "title": "Hibiscus Tea",
+      "price": 349.0,
+      "mrp": 449.0,
+      "discount": 12,
+      "vid": "https://www.pexels.com/download/video/37848043/"
+    },
+    {
+      "id": 3,
+      "title": "Hibiscus Tea",
+      "price": 349.0,
+      "mrp": 449.0,
+      "discount": 12,
+      "vid": "https://www.pexels.com/download/video/38878017/"
+    }
+  ]
+}

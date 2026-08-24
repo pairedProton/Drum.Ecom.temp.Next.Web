@@ -1,0 +1,317 @@
+{
+  "brand": "Taurus Naturals",
+  "catalogueVersion": "1.0",
+  "lastUpdated": "2026-08-24",
+  "notes": [
+    "Category image URLs are temporary editorial/stock-style references. Replace them with licensed Taurus-owned images before public launch.",
+    "Product image fields are null because final individual product photography is not yet available.",
+    "Use SKU and product image fields as the source of truth when products are launched."
+  ],
+  "categories": [
+    {
+      "id": "staples",
+      "name": "Staples",
+      "slug": "staples",
+      "description": "Everyday rice, dals, pulses and flours for the Indian kitchen.",
+      "image": "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/53a0408c-8550-5a69-979f-f18975026bf0/1244ada3-2630-519c-808a-8909fb5ce1b3.jpg",
+      "imageCreditUrl": "https://www.vidhyashomecooking.com/indian-cooking-pantry-essentials-basic-ingredients/",
+      "subcategories": [
+        {
+          "name": "Rice",
+          "products": [
+            {"id":"black-rice","name":"Black Rice","sku":"TAU-RIC-001","image":null},
+            {"id":"brown-rice","name":"Brown Rice","sku":"TAU-RIC-002","image":null},
+            {"id":"sona-masoori-white-rice","name":"Sona Masoori White Rice","sku":"TAU-RIC-003","image":null},
+            {"id":"mogra-basmati-rice-broken","name":"Mogra Basmati Rice (Broken)","sku":"TAU-RIC-004","image":null},
+            {"id":"biryani-rice","name":"Biryani Rice","sku":"TAU-RIC-005","image":null}
+          ]
+        },
+        {
+          "name": "Dals & Pulses",
+          "products": [
+            {"id":"toor-dal-up","name":"Toor Dal (UP)","sku":"TAU-PUL-006","image":null},
+            {"id":"masoor-dal-up","name":"Masoor Dal (UP)","sku":"TAU-PUL-007","image":null},
+            {"id":"moong-dal-up","name":"Moong Dal (UP)","sku":"TAU-PUL-008","image":null},
+            {"id":"urad-dal-up","name":"Urad Dal (UP)","sku":"TAU-PUL-009","image":null},
+            {"id":"chana-dal-up","name":"Chana Dal (UP)","sku":"TAU-PUL-010","image":null},
+            {"id":"kabuli-chana","name":"Kabuli Chana","sku":"TAU-PUL-011","image":null},
+            {"id":"whole-chickpea","name":"Whole Chickpea","sku":"TAU-PUL-012","image":null},
+            {"id":"rajma","name":"Rajma","sku":"TAU-PUL-013","image":null},
+            {"id":"matar-dal","name":"Matar Dal","sku":"TAU-PUL-014","image":null},
+            {"id":"horse-gram","name":"Horse Gram","sku":"TAU-PUL-015","image":null},
+            {"id":"green-gram-whole","name":"Green Gram Whole","sku":"TAU-PUL-016","image":null}
+          ]
+        },
+        {
+          "name": "Flours",
+          "products": [
+            {"id":"ragi-flour","name":"Ragi Flour","sku":"TAU-FLR-081","image":null},
+            {"id":"jowar-flour","name":"Jowar Flour","sku":"TAU-FLR-082","image":null},
+            {"id":"bajra-flour","name":"Bajra Flour","sku":"TAU-FLR-083","image":null},
+            {"id":"multigrain-atta","name":"Multigrain Atta","sku":"TAU-FLR-084","image":null},
+            {"id":"besan","name":"Besan","sku":"TAU-FLR-085","image":null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oils-ghee",
+      "name": "Oils & Ghee",
+      "slug": "oils-ghee",
+      "description": "Cold-pressed cooking oils and traditional ghee for everyday cooking.",
+      "image": "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/6667b43d-be95-5f74-b233-4639301ed8da/13f1ef9c-0c7f-5f0b-a0bc-85e22346a993.jpg",
+      "imageCreditUrl": "https://gheestore.in/should-you-cook-with-ghee-or-cold-pressed-oils/",
+      "subcategories": [
+        {
+          "name": "Cold-Pressed Oils",
+          "products": [
+            {"id":"virgin-coconut-oil","name":"Virgin Coconut Oil","sku":"TAU-OIL-017","image":null},
+            {"id":"virgin-olive-oil","name":"Virgin Olive Oil","sku":"TAU-OIL-018","image":null},
+            {"id":"mustard-oil","name":"Mustard Oil","sku":"TAU-OIL-019","image":null},
+            {"id":"groundnut-oil","name":"Groundnut Oil","sku":"TAU-OIL-020","image":null},
+            {"id":"sesame-oil","name":"Sesame Oil","sku":"TAU-OIL-021","image":null},
+            {"id":"sunflower-oil","name":"Sunflower Oil","sku":"TAU-OIL-022","image":null},
+            {"id":"soybean-oil","name":"Soybean Oil","sku":"TAU-OIL-023","image":null}
+          ]
+        },
+        {
+          "name": "Ghee",
+          "products": [
+            {"id":"desi-cow-ghee","name":"Desi Cow Ghee","sku":"TAU-GHE-024","image":null},
+            {"id":"a2-bilona-ghee","name":"A2 Bilona Ghee","sku":"TAU-GHE-025","image":null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spices-masalas",
+      "name": "Spices & Masalas",
+      "slug": "spices-masalas",
+      "description": "Whole spices, ground spices and essential Indian masala blends.",
+      "image": "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/b746833e-0077-545a-b385-59e8ca65102b/ea10dac3-eca9-5db0-b56c-39f934f7cb12.jpg",
+      "imageCreditUrl": "https://www.tastingtable.com/1802482/indian-cooking-oils/",
+      "subcategories": [
+        {
+          "name": "Whole Spices",
+          "products": [
+            {"id":"white-mustard","name":"White Mustard","sku":"TAU-SPC-026","image":null},
+            {"id":"brown-mustard","name":"Brown Mustard","sku":"TAU-SPC-027","image":null},
+            {"id":"cumin-seeds","name":"Cumin Seeds","sku":"TAU-SPC-028","image":null},
+            {"id":"coriander-seeds","name":"Coriander Seeds","sku":"TAU-SPC-029","image":null},
+            {"id":"fennel-seeds-saunf","name":"Fennel Seeds (Saunf)","sku":"TAU-SPC-030","image":null},
+            {"id":"fenugreek-seeds-methi","name":"Fenugreek Seeds (Methi)","sku":"TAU-SPC-031","image":null},
+            {"id":"black-cardamom","name":"Black Cardamom","sku":"TAU-SPC-032","image":null},
+            {"id":"green-cardamom","name":"Green Cardamom","sku":"TAU-SPC-033","image":null},
+            {"id":"cloves","name":"Cloves","sku":"TAU-SPC-034","image":null},
+            {"id":"black-pepper","name":"Black Pepper","sku":"TAU-SPC-035","image":null},
+            {"id":"nutmeg-jaifal","name":"Nutmeg (Jaifal)","sku":"TAU-SPC-036","image":null},
+            {"id":"cinnamon-sticks","name":"Cinnamon Sticks","sku":"TAU-SPC-037","image":null},
+            {"id":"star-anise","name":"Star Anise","sku":"TAU-SPC-038","image":null},
+            {"id":"bay-leaves","name":"Bay Leaves","sku":"TAU-SPC-039","image":null},
+            {"id":"long-pepper-tipili","name":"Long Pepper (Tipili)","sku":"TAU-SPC-040","image":null},
+            {"id":"mace-jaitri","name":"Mace (Jaitri)","sku":"TAU-SPC-041","image":null},
+            {"id":"ajwain","name":"Ajwain","sku":"TAU-SPC-042","image":null},
+            {"id":"panch-phoron","name":"Panch Phoron","sku":"TAU-SPC-043","image":null},
+            {"id":"poppy-seeds-posto","name":"Poppy Seeds (Posto)","sku":"TAU-SPC-044","image":null}
+          ]
+        },
+        {
+          "name": "Masala Blends & Powders",
+          "products": [
+            {"id":"whole-garam-masala-mix","name":"Whole Garam Masala Mix","sku":"TAU-MAS-045","image":null},
+            {"id":"whole-biryani-mix","name":"Whole Biryani Mix","sku":"TAU-MAS-046","image":null},
+            {"id":"turmeric-powder","name":"Turmeric Powder","sku":"TAU-MAS-072","image":null},
+            {"id":"red-chilli-powder","name":"Red Chilli Powder","sku":"TAU-MAS-073","image":null},
+            {"id":"kashmiri-red-chilli-powder","name":"Kashmiri Red Chilli Powder","sku":"TAU-MAS-074","image":null},
+            {"id":"cumin-powder","name":"Cumin Powder","sku":"TAU-MAS-075","image":null},
+            {"id":"coriander-powder","name":"Coriander Powder","sku":"TAU-MAS-076","image":null},
+            {"id":"black-pepper-powder","name":"Black Pepper Powder","sku":"TAU-MAS-077","image":null},
+            {"id":"garam-masala-powder","name":"Garam Masala Powder","sku":"TAU-MAS-078","image":null},
+            {"id":"kitchen-king-masala","name":"Kitchen King Masala","sku":"TAU-MAS-079","image":null},
+            {"id":"biryani-masala","name":"Biryani Masala (Veg/Non-Veg)","sku":"TAU-MAS-080","image":null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seeds-superfoods",
+      "name": "Seeds & Superfoods",
+      "slug": "seeds-superfoods",
+      "description": "Everyday seeds, seed mixes and nutrient-dense pantry additions.",
+      "image": "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/7b4efb87-d15b-58ae-b0df-c969ec88f65b/ecd9a1f4-74b5-5437-8c1e-7d013b96f7e9.jpg",
+      "imageCreditUrl": "https://healthy-indian.com/recipes/a-fruity-nutty-trail-mix/",
+      "subcategories": [
+        {
+          "name": "Seeds & Mixes",
+          "products": [
+            {"id":"watermelon-seeds","name":"Watermelon Seeds","sku":"TAU-SED-047","image":null},
+            {"id":"pumpkin-seeds","name":"Pumpkin Seeds","sku":"TAU-SED-048","image":null},
+            {"id":"sunflower-seeds","name":"Sunflower Seeds","sku":"TAU-SED-049","image":null},
+            {"id":"chia-seeds","name":"Chia Seeds","sku":"TAU-SED-050","image":null},
+            {"id":"sesame-seeds","name":"Sesame Seeds","sku":"TAU-SED-051","image":null},
+            {"id":"basil-seeds","name":"Basil Seeds","sku":"TAU-SED-052","image":null},
+            {"id":"flax-seeds","name":"Flax Seeds","sku":"TAU-SED-053","image":null},
+            {"id":"seed-mix","name":"Seed Mix","sku":"TAU-SED-054","image":null}
+          ]
+        },
+        {
+          "name": "Functional Powders",
+          "products": [
+            {"id":"moringa-powder","name":"Moringa Powder","sku":"TAU-SUP-104","image":null},
+            {"id":"hemp-seed-powder","name":"Hemp Seed Powder","sku":"TAU-SUP-110","image":null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dry-fruits-nuts",
+      "name": "Dry Fruits & Nuts",
+      "slug": "dry-fruits-nuts",
+      "description": "Premium nuts, dried fruits and dates for snacking, gifting and pantry storage.",
+      "image": "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/123d2555-5c78-541a-b20f-a5a6011d2773/95793b0e-86c5-5448-85a1-07c4ac12ce11.jpg",
+      "imageCreditUrl": "https://aromaticessence.co/khajur-roll-recipe/",
+      "subcategories": [
+        {
+          "name": "Nuts",
+          "products": [
+            {"id":"almonds","name":"Almonds","sku":"TAU-NUT-060","image":null},
+            {"id":"cashews","name":"Cashews","sku":"TAU-NUT-062","image":null},
+            {"id":"walnuts","name":"Walnuts","sku":"TAU-NUT-063","image":null},
+            {"id":"pistachios","name":"Pistachios","sku":"TAU-NUT-064","image":null},
+            {"id":"pine-nuts","name":"Pine Nuts","sku":"TAU-NUT-065","image":null},
+            {"id":"brazil-nuts","name":"Brazil Nuts","sku":"TAU-NUT-066","image":null}
+          ]
+        },
+        {
+          "name": "Dried Fruits & Dates",
+          "products": [
+            {"id":"figs","name":"Figs","sku":"TAU-DRF-061","image":null},
+            {"id":"black-raisins","name":"Black Raisins","sku":"TAU-DRF-067","image":null},
+            {"id":"golden-raisins","name":"Golden Raisins","sku":"TAU-DRF-068","image":null},
+            {"id":"indian-dates","name":"Indian Dates","sku":"TAU-DRF-069","image":null},
+            {"id":"arabian-dates","name":"Arabian Dates","sku":"TAU-DRF-070","image":null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pickles-preserves",
+      "name": "Pickles & Preserves",
+      "slug": "pickles-preserves",
+      "description": "Classic Indian pickles for everyday meals and traditional flavours.",
+      "image": "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/b746833e-0077-545a-b385-59e8ca65102b/ea10dac3-eca9-5db0-b56c-39f934f7cb12.jpg",
+      "imageCreditUrl": "https://www.tastingtable.com/1802482/indian-cooking-oils/",
+      "subcategories": [
+        {
+          "name": "Pickles",
+          "products": [
+            {"id":"mixed-vegetable-pickle","name":"Mixed Vegetable Pickle","sku":"TAU-PKL-055","image":null},
+            {"id":"raw-mango-pickle","name":"Raw Mango Pickle","sku":"TAU-PKL-056","image":null},
+            {"id":"sweet-mango-pickle","name":"Sweet Mango Pickle","sku":"TAU-PKL-057","image":null},
+            {"id":"garlic-pickle","name":"Garlic Pickle","sku":"TAU-PKL-058","image":null},
+            {"id":"green-chilli-pickle","name":"Green Chilli Pickle","sku":"TAU-PKL-059","image":null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healthy-snacks",
+      "name": "Healthy Snacks",
+      "slug": "healthy-snacks",
+      "description": "Roasted, salted and ready-to-enjoy snacks for everyday crunch.",
+      "image": "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/01d97101-b64a-5bea-885a-39286542b52b/891ff735-5810-5b35-af3c-fa1eead59a36.jpg",
+      "imageCreditUrl": "https://www.abposters.com/bombay-mixture-an-indian-savoury-snack-made-of-gram-flour-mixed-with-dry-fruits-and-nuts-f534521964",
+      "subcategories": [
+        {
+          "name": "Roasted & Savoury Snacks",
+          "products": [
+            {"id":"fried-moong-dal","name":"Fried Moong Dal","sku":"TAU-SNK-086","image":null},
+            {"id":"salted-seed-mix","name":"Salted Seed Mix","sku":"TAU-SNK-087","image":null},
+            {"id":"salted-roasted-pistachios","name":"Pistachios Salted & Roasted","sku":"TAU-SNK-088","image":null},
+            {"id":"roasted-salted-makhana","name":"Roasted Salted Makhana","sku":"TAU-SNK-089","image":null},
+            {"id":"roasted-masala-makhana","name":"Roasted Masala Makhana","sku":"TAU-SNK-090","image":null},
+            {"id":"roasted-salted-cashews","name":"Cashews Roasted & Salted","sku":"TAU-SNK-091","image":null},
+            {"id":"roasted-almonds","name":"Roasted Almonds","sku":"TAU-SNK-092","image":null},
+            {"id":"roasted-chana","name":"Roasted Chana","sku":"TAU-SNK-093","image":null},
+            {"id":"salted-roasted-peanuts","name":"Peanuts Salted & Roasted","sku":"TAU-SNK-094","image":null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakfast-foods",
+      "name": "Breakfast Foods",
+      "slug": "breakfast-foods",
+      "description": "Quick, wholesome breakfast and everyday meal additions.",
+      "image": "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/7b4efb87-d15b-58ae-b0df-c969ec88f65b/ecd9a1f4-74b5-5437-8c1e-7d013b96f7e9.jpg",
+      "imageCreditUrl": "https://healthy-indian.com/recipes/a-fruity-nutty-trail-mix/",
+      "subcategories": [
+        {
+          "name": "Breakfast & Nutrition",
+          "products": [
+            {"id":"instant-oats","name":"Instant Oats","sku":"TAU-BRK-112","image":null},
+            {"id":"muesli","name":"Muesli","sku":"TAU-BRK-113","image":null},
+            {"id":"protein-mix","name":"Protein Mix","sku":"TAU-BRK-114","image":null},
+            {"id":"makhana-plain","name":"Makhana","sku":"TAU-BRK-115","image":null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tea-coffee-honey",
+      "name": "Tea, Coffee & Honey",
+      "slug": "tea-coffee-honey",
+      "description": "Comforting brews and naturally sweet pantry favourites.",
+      "image": "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/5ebd0ff4-65ca-50ad-8132-4d0c63d712f1/13f1ef9c-0c7f-5f0b-a0bc-85e22346a993.jpg",
+      "imageCreditUrl": "https://gheestore.in/ghee-vs-olive-oil-which-is-better-for-indian-cooking/",
+      "subcategories": [
+        {
+          "name": "Herbal Teas",
+          "products": [
+            {"id":"tulsi-green-tea","name":"Tulsi Green Tea","sku":"TAU-TEA-095","image":null},
+            {"id":"ginger-lemongrass-tea","name":"Ginger Lemongrass Tea","sku":"TAU-TEA-096","image":null},
+            {"id":"moringa-tea","name":"Moringa Tea","sku":"TAU-TEA-097","image":null},
+            {"id":"chamomile-tea","name":"Chamomile Tea","sku":"TAU-TEA-098","image":null},
+            {"id":"ashwagandha-herbal-tea","name":"Ashwagandha Herbal Tea","sku":"TAU-TEA-099","image":null}
+          ]
+        },
+        {
+          "name": "Coffee",
+          "products": [
+            {"id":"instant-coffee","name":"Instant Coffee","sku":"TAU-COF-100","image":null},
+            {"id":"arabica-ground-coffee","name":"Arabica Ground Coffee","sku":"TAU-COF-101","image":null}
+          ]
+        },
+        {
+          "name": "Honey & Sweeteners",
+          "products": [
+            {"id":"wild-forest-honey","name":"Wild Forest Honey","sku":"TAU-HNY-102","image":null},
+            {"id":"unifloral-honey","name":"Unifloral Honey","sku":"TAU-HNY-103","image":null},
+            {"id":"jaggery-powder","name":"Jaggery Powder","sku":"TAU-HNY-071","image":null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wellness-herbs",
+      "name": "Wellness & Herbs",
+      "slug": "wellness-herbs",
+      "description": "Traditional herbs and wellness ingredients for mindful routines.",
+      "image": "https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/58ef0964-12a1-56f3-a4cb-60de4f828d67/c7500ad1-5706-5b29-8d33-6047dda0f30a.jpg",
+      "imageCreditUrl": "https://swagatgrocery.com/blogs/blog/top-must-have-indian-pantry-staples-for-every-kitchen/",
+      "subcategories": [
+        {
+          "name": "Herbs & Powders",
+          "products": [
+            {"id":"ashwagandha-whole","name":"Ashwagandha Whole","sku":"TAU-WEL-105","image":null},
+            {"id":"ashwagandha-powder","name":"Ashwagandha Powder","sku":"TAU-WEL-106","image":null},
+            {"id":"brahmi-whole","name":"Brahmi Whole","sku":"TAU-WEL-107","image":null},
+            {"id":"brahmi-powder","name":"Brahmi Powder","sku":"TAU-WEL-108","image":null},
+            {"id":"mulethi-whole","name":"Mulethi Whole","sku":"TAU-WEL-109","image":null},
+            {"id":"mulethi-powder","name":"Mulethi Powder","sku":"TAU-WEL-111","image":null}
+          ]
+        }
+      ]
+    }
+  ]
+}
