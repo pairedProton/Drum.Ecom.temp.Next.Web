@@ -1,33 +1,56 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ProductCard from "./ProductCard";
-
-const allProducts = [
-  // COMBOS
-  { id: 101, category: "PANTRY", title: "Hibiscus Tea", description: "Helps in Weight Loss", price: 349.00, mrp: 449.00, discount: 12, isBestSeller: true, image: "/products/images/cashews.png", tab: "COMBOS" },
-  { id: 102, category: "PANTRY", title: "Hibiscus Tea", description: "Helps in Weight Loss", price: 349.00, mrp: 449.00, discount: 12, isBestSeller: true, image: "/products/images/pista.png", tab: "COMBOS" },
-  { id: 103, category: "PANTRY", title: "Hibiscus Tea", description: "Helps in Weight Loss", price: 349.00, mrp: 449.00, discount: 12, isBestSeller: true, image: "/products/images/raisins.png", tab: "COMBOS" },
-  { id: 104, category: "PANTRY", title: "Hibiscus Tea", description: "Helps in Weight Loss", price: 349.00, mrp: 449.00, discount: 12, isBestSeller: true, image: "/products/images/cashews.png", tab: "COMBOS" },
-  
-  // GIFT HAMPERS
-  { id: 201, category: "GIFT", title: "Premium Hamper", description: "Luxury gift box", price: 599.00, mrp: 799.00, discount: 25, isBestSeller: true, image: "/products/images/pista.png", tab: "GIFT HAMPERS" },
-  { id: 202, category: "GIFT", title: "Wellness Hamper", description: "Health first", price: 599.00, mrp: 799.00, discount: 25, isBestSeller: true, image: "/products/images/raisins.png", tab: "GIFT HAMPERS" },
-  { id: 203, category: "GIFT", title: "Festive Hamper", description: "Celebration box", price: 599.00, mrp: 799.00, discount: 25, isBestSeller: true, image: "/products/images/cashews.png", tab: "GIFT HAMPERS" },
-  { id: 204, category: "GIFT", title: "Corporate Hamper", description: "Perfect for gifting", price: 599.00, mrp: 799.00, discount: 25, isBestSeller: true, image: "/products/images/pista.png", tab: "GIFT HAMPERS" },
-
-  // DIWALI GIFTING
-  { id: 301, category: "FESTIVE", title: "Diwali Special", description: "Festival of lights", price: 899.00, mrp: 1199.00, discount: 25, isBestSeller: true, image: "/products/images/raisins.png", tab: "DIWALI GIFTING" },
-  { id: 302, category: "FESTIVE", title: "Sweet & Savory", description: "Perfect balance", price: 899.00, mrp: 1199.00, discount: 25, isBestSeller: true, image: "/products/images/cashews.png", tab: "DIWALI GIFTING" },
-  { id: 303, category: "FESTIVE", title: "Nutty Delight", description: "Premium nuts", price: 899.00, mrp: 1199.00, discount: 25, isBestSeller: true, image: "/products/images/pista.png", tab: "DIWALI GIFTING" },
-  { id: 304, category: "FESTIVE", title: "Grand Celebration", description: "Ultimate gift", price: 899.00, mrp: 1199.00, discount: 25, isBestSeller: true, image: "/products/images/raisins.png", tab: "DIWALI GIFTING" },
-];
+import api from "../utils/api";
+import { Loader2 } from "lucide-react";
 
 export default function GiftProductList() {
   const [activeTab, setActiveTab] = useState("COMBOS");
-  const tabs = ["COMBOS", "GIFT HAMPERS", "DIWALI GIFTING"];
+  const [products, setProducts] = useState({ COMBOS: [], "GIFT HAMPERS": [] });
+  const [loading, setLoading] = useState(true);
+  
+  const tabs = ["COMBOS", "GIFT HAMPERS"];
 
-  const filteredProducts = allProducts.filter(p => p.tab === activeTab);
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        // Fetch Combos
+        const combosRes = await api.get('/combos');
+        let combosData = combosRes.data?.data?.comboProducts || combosRes.data?.comboProducts || [];
+        
+        // Fetch Products for Deals (Gift Hampers)
+        const productsRes = await api.get('/products?page=1&perPage=100');
+        let rawProducts = productsRes.data?.data?.items || productsRes.data?.data || productsRes.data?.products || productsRes.data || [];
+        if (rawProducts && !Array.isArray(rawProducts)) {
+            rawProducts = rawProducts.items || rawProducts.products || rawProducts.data || [];
+        }
+        const fetchedProducts = Array.isArray(rawProducts) ? rawProducts : [];
+        
+        const deals = fetchedProducts.filter(product => {
+          if (product.deal_of_the_day) return true;
+          if (product.variants && Array.isArray(product.variants)) {
+            return product.variants.some(v => v.deal_of_the_day);
+          }
+          return false;
+        });
+
+        setProducts({
+          COMBOS: combosData.slice(0, 4),
+          "GIFT HAMPERS": deals.slice(0, 4)
+        });
+      } catch (error) {
+        console.error("Failed to fetch gift products", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const activeProducts = products[activeTab] || [];
 
   return (
     <div className="flex flex-col items-center">
@@ -54,12 +77,36 @@ export default function GiftProductList() {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full mb-8">
-        {filteredProducts.map((product) => (
-          <div key={product.id} className="animate-in fade-in zoom-in-95 duration-300">
-            <ProductCard {...product} categoryColor={activeTab === "COMBOS" ? "text-blue" : "text-brown"} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full mb-8 min-h-[300px]">
+        {loading ? (
+           <div className="col-span-1 sm:col-span-2 lg:col-span-4 flex justify-center items-center">
+             <Loader2 className="animate-spin text-[#F26B3A]" size={48} />
+           </div>
+        ) : activeProducts.length > 0 ? (
+          activeProducts.map((product) => (
+            <div key={product.id || product._id} className="animate-in fade-in zoom-in-95 duration-300 flex">
+               <ProductCard 
+                 id={product.id || product._id}
+                 title={product.title || product.name}
+                 category={product.category?.name || product.category || (activeTab === "COMBOS" ? "COMBO" : "GIFT")}
+                 description={product.subtitle || product.description || ""}
+                 price={product.selling_price || product.price || 0}
+                 mrp={product.mrp || product.price || 0}
+                 discount={product.discount || 0}
+                 image={product.image || product.images?.[0]?.url || product.images?.[0] || null}
+                 isBestSeller={product.isBestSeller}
+                 badge={product.badge}
+                 variants={product.variants}
+                 size={product.size || product.quantity}
+                 categoryColor={activeTab === "COMBOS" ? "text-blue" : "text-brown"} 
+               />
+            </div>
+          ))
+        ) : (
+          <div className="col-span-1 sm:col-span-2 lg:col-span-4 flex justify-center items-center text-brown/50 text-xl font-medium">
+             No items found for {activeTab.toLowerCase()}.
           </div>
-        ))}
+        )}
       </div>
     </div>
   );

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { CupSoda, Utensils, Smile } from "lucide-react";
 
-export default function ProductInfoTabs() {
+export default function ProductInfoTabs({ howToUse, keyIngredients, faqs }) {
   const [activeTab, setActiveTab] = useState("how_to_use");
 
   return (
@@ -51,79 +51,22 @@ export default function ProductInfoTabs() {
         {/* Content */}
         <div className="max-w-[1000px] mx-auto min-h-[300px]">
           {activeTab === "how_to_use" && (
-            <div className="animate-in fade-in duration-500">
-              <h3 className="text-[#FCE979] text-xl font-bold mb-4">Ancient Wisdom, Modern Efficacy</h3>
-              <p className="text-white/90 leading-relaxed mb-4 text-sm md:text-base">
-                Our Ashwagandha Wellness Blend is meticulously crafted following traditional Ayurvedic principles, utilizing only the most potent KSM-66 organic root extract. This grounding formula is designed to help your body manage stress while fostering a resilient immune system.
-              </p>
-              <p className="text-white/90 leading-relaxed mb-10 text-sm md:text-base">
-                We believe in full transparency. Every batch is third-party tested for purity, ensuring you receive only the cleanest, most effective organic sourcing without any synthetic additives or fillers. It's the apothecary experience, reimagined for your daily ritual.
-              </p>
-
-              <h3 className="text-[#FCE979] text-xl font-bold mb-6">How to Use</h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-                <div>
-                  <span className="text-[#FCE979]/60 text-sm mb-2 block">01</span>
-                  <h4 className="text-white font-bold tracking-wide flex items-center gap-2 mb-3">
-                    <CupSoda size={20} strokeWidth={2} /> MIX
-                  </h4>
-                  <p className="text-white/80 text-sm leading-relaxed">
-                    Add one teaspoon to your favorite warm milk or plant-based alternative.
-                  </p>
-                </div>
-                <div>
-                  <span className="text-[#FCE979]/60 text-sm mb-2 block">02</span>
-                  <h4 className="text-white font-bold tracking-wide flex items-center gap-2 mb-3">
-                    <Utensils size={20} strokeWidth={2} /> STIR
-                  </h4>
-                  <p className="text-white/80 text-sm leading-relaxed">
-                    Whisk or froth until the blend is fully incorporated and a light foam forms.
-                  </p>
-                </div>
-                <div>
-                  <span className="text-[#FCE979]/60 text-sm mb-2 block">03</span>
-                  <h4 className="text-white font-bold tracking-wide flex items-center gap-2 mb-3">
-                    <Smile size={20} strokeWidth={2} /> ENJOY
-                  </h4>
-                  <p className="text-white/80 text-sm leading-relaxed">
-                    Sip slowly. Best enjoyed in the morning for focus or evening for relaxation.
-                  </p>
-                </div>
-              </div>
+            <div className="animate-in fade-in duration-500 prose-custom prose-white">
+              {howToUse ? (
+                <div dangerouslySetInnerHTML={{ __html: howToUse }} />
+              ) : (
+                <p className="text-white/70 italic">No usage instructions provided.</p>
+              )}
             </div>
           )}
 
           {activeTab === "key_ingredients" && (
-            <div className="animate-in fade-in duration-500">
-              <h3 className="text-[#FCE979] text-xl font-bold mb-4">Our Core Ingredients</h3>
-              <p className="text-white/90 leading-relaxed mb-8 text-sm md:text-base">
-                Nature's finest elements, organically cultivated and carefully selected to bring you unmatched purity and wellness benefits in every scoop.
-              </p>
-              
-              <ul className="space-y-6">
-                <li className="flex items-start gap-4">
-                  <div className="w-2 h-2 rounded-full bg-[#FCE979] mt-2 shrink-0"></div>
-                  <div>
-                    <h4 className="font-bold text-white mb-1">Premium KSM-66 Ashwagandha</h4>
-                    <p className="text-white/70 text-sm">The highest concentration, highly bioavailable full-spectrum root extract. Adaptogenic properties help combat physical and mental stress.</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <div className="w-2 h-2 rounded-full bg-[#FCE979] mt-2 shrink-0"></div>
-                  <div>
-                    <h4 className="font-bold text-white mb-1">Organic Cardamom</h4>
-                    <p className="text-white/70 text-sm">Provides a subtle, warming flavor profile while traditionally aiding in digestion and respiratory health.</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <div className="w-2 h-2 rounded-full bg-[#FCE979] mt-2 shrink-0"></div>
-                  <div>
-                    <h4 className="font-bold text-white mb-1">Himalayan Pink Salt</h4>
-                    <p className="text-white/70 text-sm">Just a pinch to balance the earthy tones and replenish essential trace minerals.</p>
-                  </div>
-                </li>
-              </ul>
+            <div className="animate-in fade-in duration-500 prose-custom prose-white">
+              {keyIngredients ? (
+                <div dangerouslySetInnerHTML={{ __html: keyIngredients }} />
+              ) : (
+                <p className="text-white/70 italic">No key ingredients information provided.</p>
+              )}
             </div>
           )}
 
@@ -132,18 +75,16 @@ export default function ProductInfoTabs() {
               <h3 className="text-[#FCE979] text-xl font-bold mb-8">Frequently Asked Questions</h3>
               
               <div className="space-y-6">
-                <div className="border-b border-white/10 pb-6">
-                  <h4 className="font-bold text-white mb-2">Is this product safe for daily consumption?</h4>
-                  <p className="text-white/70 text-sm leading-relaxed">Yes, absolutely! Our organic products are designed for daily use as part of a balanced diet. However, if you are pregnant, nursing, or have a medical condition, please consult your physician first.</p>
-                </div>
-                <div className="border-b border-white/10 pb-6">
-                  <h4 className="font-bold text-white mb-2">How should I store this product?</h4>
-                  <p className="text-white/70 text-sm leading-relaxed">Store in a cool, dry place away from direct sunlight. Ensure the ziplock seal is tightly closed after each use to maintain maximum freshness.</p>
-                </div>
-                <div className="pb-2">
-                  <h4 className="font-bold text-white mb-2">Are your ingredients certified organic?</h4>
-                  <p className="text-white/70 text-sm leading-relaxed">Yes. We pride ourselves on sourcing 100% certified organic ingredients directly from trusted farming communities across India.</p>
-                </div>
+                {faqs && faqs.length > 0 ? (
+                  faqs.map((faq, idx) => (
+                    <div key={faq.id || idx} className="border-b border-white/10 pb-6">
+                      <h4 className="font-bold text-white mb-2">{faq.question}</h4>
+                      <p className="text-white/70 text-sm leading-relaxed">{faq.answer}</p>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-white/70 italic">No FAQs available.</p>
+                )}
               </div>
             </div>
           )}

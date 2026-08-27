@@ -7,15 +7,29 @@ export default function RealStoriesSwiper() {
   const scrollRef = useRef(null);
 
   useEffect(() => {
-    // Fetch and parse vid.json
-    fetch("/commons/vid.json")
+    fetch("/commons/reel.json")
       .then(res => res.json())
       .then(data => {
-        // Duplicate to make exactly 6 videos for the swiper
-        const doubled = [...data.vids, ...data.vids].map((v, i) => ({...v, id: i}));
+        const items = data.items || [];
+        // Flatten each item so product details are easy to access
+        const mapped = items.map((item) => ({
+          id: item.id,
+          title: item.title,
+          subtitle: item.subtitle,
+          vid: item.vid,
+          productName: item.product?.name || item.title,
+          productSubtitle: item.product?.subtitle || item.subtitle,
+          price: item.product?.price || 0,
+          mrp: item.product?.mrp || 0,
+          discount: item.product?.discount || 0,
+          size: item.product?.size || "",
+          productImage: item.product?.image || "",
+        }));
+        // Duplicate for more cards in the swiper
+        const doubled = [...mapped, ...mapped].map((v, i) => ({ ...v, _key: `reel-${i}` }));
         setVideos(doubled);
       })
-      .catch(err => console.error("Failed to load videos", err));
+      .catch(err => console.error("Failed to load reel videos", err));
   }, []);
 
   const scrollLeft = () => {
@@ -40,7 +54,7 @@ export default function RealStoriesSwiper() {
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {videos.map((vid) => (
-          <div key={vid.id} className="shrink-0 w-64 md:w-72 bg-[#FDF8E6] rounded-2xl overflow-hidden shadow-lg snap-center flex flex-col">
+          <div key={vid._key} className="shrink-0 w-64 md:w-72 bg-[#FDF8E6] rounded-2xl overflow-hidden shadow-lg snap-center flex flex-col">
             {/* Video */}
             <div className="w-full h-80 relative bg-black/10">
               <video 
@@ -53,20 +67,24 @@ export default function RealStoriesSwiper() {
               />
             </div>
             
-            {/* Details */}
+            {/* Product Details */}
             <div className="p-4 flex justify-between items-center bg-[#FDF8E6]">
-              <div>
-                <h4 className="font-bold text-brown text-base">{vid.title}</h4>
-                <div className="flex items-center gap-2 mt-1">
-                  <span className="font-bold text-brown text-sm">₹ {vid.price?.toFixed(2)}</span>
-                  <span className="text-xs text-brown/50 line-through">₹ {vid.mrp?.toFixed(2)}</span>
-                  <span className="text-[10px] font-bold text-brown">({vid.discount}% OFF)</span>
+              <div className="min-w-0 flex-1 mr-3">
+                <h4 className="font-bold text-brown text-base truncate">{vid.productName}</h4>
+                <div className="flex items-center gap-2 mt-1 flex-wrap">
+                  <span className="font-bold text-brown text-sm">₹ {Number(vid.price).toFixed(2)}</span>
+                  {vid.mrp > vid.price && (
+                    <span className="text-xs text-brown/50 line-through">₹{Number(vid.mrp).toFixed(2)}</span>
+                  )}
+                  {vid.discount > 0 && (
+                    <span className="text-[10px] font-bold text-brown">({vid.discount}% OFF)</span>
+                  )}
                 </div>
               </div>
               
               <button 
                 className="w-10 h-10 bg-brown rounded-xl flex items-center justify-center text-white hover:bg-brown/90 transition-colors shadow-sm shrink-0" 
-                onClick={() => console.log('Added to cart')}
+                onClick={() => console.log('Added to cart:', vid.productName)}
               >
                 <Plus size={20} />
               </button>

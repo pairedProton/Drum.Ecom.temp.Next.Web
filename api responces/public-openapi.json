@@ -1,0 +1,234 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "public",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/products": {
+      "get": {
+        "summary": "products",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "products",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1"
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "20"
+          }
+        ]
+      }
+    },
+    "/products/2a055b27-b62f-42f0-aa5b-d780ecafb5da": {
+      "get": {
+        "summary": "product-details by id",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "product_details_by_id"
+      }
+    },
+    "/categories": {
+      "get": {
+        "summary": "categories",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "categories"
+      }
+    },
+    "/related-products/a9932a7c-d065-4f76-bcc6-beb8f356a84c": {
+      "get": {
+        "summary": "related-products by product id",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "related_products_by_product_id"
+      }
+    },
+    "/reviews/a9932a7c-d065-4f76-bcc6-beb8f356a84c": {
+      "get": {
+        "summary": "reviews by product id",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "reviews_by_product_id"
+      }
+    },
+    "/faqs/a9932a7c-d065-4f76-bcc6-beb8f356a84c": {
+      "get": {
+        "summary": "faqs by product id",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "faqs_by_product_id"
+      }
+    },
+    "/products/search": {
+      "get": {
+        "summary": "product search by text for search field",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "product_search_by_text_for_search_field",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "ew"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1"
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "20"
+          }
+        ]
+      }
+    },
+    "/products/filter": {
+      "get": {
+        "summary": "product filter by cat and sub-cat",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "product_filter_by_cat_and_sub_cat",
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "cb91046e-486e-4adf-8fcd-ed1773d19649"
+          },
+          {
+            "name": "min",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1000"
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "20000"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "1"
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "20"
+          }
+        ]
+      }
+    },
+    "/combos": {
+      "get": {
+        "summary": "combo-product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "combo_product"
+      }
+    },
+    "/combos/e149b253-44ee-4200-ab4c-0674152c61e6": {
+      "get": {
+        "summary": "combo-product by id",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "combo_product_by_id"
+      }
+    },
+    "/combos/e149b253-44ee-4200-ab4c-0674152c61e6/faqs": {
+      "get": {
+        "summary": "combo-faq by combo id",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "combo_faq_by_combo_id"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "<<url>>"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

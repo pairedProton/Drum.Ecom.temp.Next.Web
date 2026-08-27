@@ -2,12 +2,35 @@
 import { useState } from "react";
 import { 
   User, Package, MapPin, CreditCard, HelpCircle, LogOut, 
-  ChevronRight, Edit2, Plus, Clock, CheckCircle2 
+  ChevronRight, Edit2, Plus, Clock, CheckCircle2, Save, X
 } from "lucide-react";
 import Image from "next/image";
+import { useSelector, useDispatch } from "react-redux";
+import { logout, updateAccountAPI } from "../store/authSlice";
 
 export default function UserProfileLayout() {
+  const { user } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
+  
   const [activeTab, setActiveTab] = useState("profile");
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({
+    first_name: user?.first_name || "",
+    last_name: user?.last_name || "",
+    email: user?.email || "",
+    phone: user?.phone || "",
+    dob: user?.dob || "",
+  });
+
+  const handleEditChange = (e) => {
+    setEditForm({ ...editForm, [e.target.name]: e.target.value });
+  };
+
+  const handleSaveProfile = () => {
+    dispatch(updateAccountAPI(editForm)).then(() => {
+      setIsEditing(false);
+    });
+  };
 
   const tabs = [
     { id: "profile", label: "Personal Info", icon: User },
@@ -26,12 +49,12 @@ export default function UserProfileLayout() {
           
           {/* User Brief */}
           <div className="flex items-center gap-4 mb-8 pb-6 border-b border-brown/10">
-            <div className="w-14 h-14 bg-[#F26B3A] text-white rounded-full flex items-center justify-center font-bold text-xl font-grandstander shadow-inner">
-              VK
+            <div className="w-14 h-14 bg-[#F26B3A] text-white rounded-full flex items-center justify-center font-bold text-xl font-grandstander shadow-inner uppercase">
+              {user?.first_name?.[0] || user?.phone?.[0] || "U"}
             </div>
             <div>
-              <h2 className="font-bold text-brown text-lg">Vinay Kumar</h2>
-              <p className="text-brown/60 text-xs">vinay@example.com</p>
+              <h2 className="font-bold text-brown text-lg">{user?.first_name} {user?.last_name}</h2>
+              <p className="text-brown/60 text-xs">{user?.email || user?.phone}</p>
             </div>
           </div>
 
@@ -59,7 +82,10 @@ export default function UserProfileLayout() {
               );
             })}
             
-            <button className="flex items-center gap-3 w-full p-4 rounded-2xl text-red-500 hover:bg-red-50 mt-4 transition-colors">
+            <button 
+              onClick={() => dispatch(logout())}
+              className="flex items-center gap-3 w-full p-4 rounded-2xl text-red-500 hover:bg-red-50 mt-4 transition-colors"
+            >
               <LogOut size={20} />
               <span className="font-bold text-sm">Logout</span>
             </button>
@@ -78,31 +104,71 @@ export default function UserProfileLayout() {
             <div className="animate-in fade-in slide-in-from-bottom-4 duration-300">
               <div className="flex justify-between items-center mb-8">
                 <h3 className="text-3xl font-bold text-brown font-grandstander">Personal Information</h3>
-                <button className="text-[#F26B3A] font-bold text-sm flex items-center gap-2 bg-[#F26B3A]/10 px-4 py-2 rounded-full hover:bg-[#F26B3A]/20 transition-colors">
-                  <Edit2 size={14} /> Edit Profile
-                </button>
+                {!isEditing ? (
+                  <button 
+                    onClick={() => setIsEditing(true)}
+                    className="text-[#F26B3A] font-bold text-sm flex items-center gap-2 bg-[#F26B3A]/10 px-4 py-2 rounded-full hover:bg-[#F26B3A]/20 transition-colors"
+                  >
+                    <Edit2 size={14} /> Edit Profile
+                  </button>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <button 
+                      onClick={() => setIsEditing(false)}
+                      className="text-brown/60 font-bold text-sm flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full hover:bg-gray-200 transition-colors"
+                    >
+                      <X size={14} /> Cancel
+                    </button>
+                    <button 
+                      onClick={handleSaveProfile}
+                      className="text-white font-bold text-sm flex items-center gap-2 bg-[#F26B3A] px-4 py-2 rounded-full hover:bg-[#F26B3A]/90 transition-colors shadow-md"
+                    >
+                      <Save size={14} /> Save
+                    </button>
+                  </div>
+                )}
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl">
                 <div>
                   <label className="block text-xs font-bold text-brown/50 uppercase tracking-wider mb-2">First Name</label>
-                  <p className="text-brown font-medium bg-gray-50 p-4 rounded-xl border border-gray-100">Vinay</p>
+                  {isEditing ? (
+                    <input type="text" name="first_name" value={editForm.first_name} onChange={handleEditChange} className="w-full text-brown font-medium bg-white p-4 rounded-xl border border-brown/20 focus:outline-none focus:border-[#F26B3A]" />
+                  ) : (
+                    <p className="text-brown font-medium bg-gray-50 p-4 rounded-xl border border-gray-100">{user?.first_name || "-"}</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-brown/50 uppercase tracking-wider mb-2">Last Name</label>
-                  <p className="text-brown font-medium bg-gray-50 p-4 rounded-xl border border-gray-100">Kumar</p>
+                  {isEditing ? (
+                    <input type="text" name="last_name" value={editForm.last_name} onChange={handleEditChange} className="w-full text-brown font-medium bg-white p-4 rounded-xl border border-brown/20 focus:outline-none focus:border-[#F26B3A]" />
+                  ) : (
+                    <p className="text-brown font-medium bg-gray-50 p-4 rounded-xl border border-gray-100">{user?.last_name || "-"}</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-brown/50 uppercase tracking-wider mb-2">Email Address</label>
-                  <p className="text-brown font-medium bg-gray-50 p-4 rounded-xl border border-gray-100">vinay@example.com</p>
+                  {isEditing ? (
+                    <input type="email" name="email" value={editForm.email} onChange={handleEditChange} className="w-full text-brown font-medium bg-white p-4 rounded-xl border border-brown/20 focus:outline-none focus:border-[#F26B3A]" />
+                  ) : (
+                    <p className="text-brown font-medium bg-gray-50 p-4 rounded-xl border border-gray-100">{user?.email || "-"}</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-brown/50 uppercase tracking-wider mb-2">Phone Number</label>
-                  <p className="text-brown font-medium bg-gray-50 p-4 rounded-xl border border-gray-100">+91 98765 43210</p>
+                  {isEditing ? (
+                    <input type="tel" name="phone" value={editForm.phone} onChange={handleEditChange} className="w-full text-brown font-medium bg-white p-4 rounded-xl border border-brown/20 focus:outline-none focus:border-[#F26B3A]" />
+                  ) : (
+                    <p className="text-brown font-medium bg-gray-50 p-4 rounded-xl border border-gray-100">{user?.phone || "-"}</p>
+                  )}
                 </div>
                 <div className="md:col-span-2">
                   <label className="block text-xs font-bold text-brown/50 uppercase tracking-wider mb-2">Date of Birth</label>
-                  <p className="text-brown font-medium bg-gray-50 p-4 rounded-xl border border-gray-100">October 24, 1995</p>
+                  {isEditing ? (
+                    <input type="date" name="dob" value={editForm.dob} onChange={handleEditChange} className="w-full text-brown font-medium bg-white p-4 rounded-xl border border-brown/20 focus:outline-none focus:border-[#F26B3A]" />
+                  ) : (
+                    <p className="text-brown font-medium bg-gray-50 p-4 rounded-xl border border-gray-100">{user?.dob || "-"}</p>
+                  )}
                 </div>
               </div>
             </div>

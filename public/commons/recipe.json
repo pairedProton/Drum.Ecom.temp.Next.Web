@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "1.0.0",
+  "entity": "recipe",
+  "brand": "Tauras Naturals",
+  "description": "Recipe content model for the Tauras Naturals recipe section. Product references use the top-level product IDs from the supplied product API response.",
+  "productReferenceRule": "productId always references the top-level product id, not a variant id. Variant selection can be added later when the recipe card needs a specific pack size.",
+  "videoRule": "Video URLs are intentionally null because no real recipe video links were supplied yet. Replace video.url when the final videos are available.",
+  "recipes": [
+    {
+      "id": "recipe-cornflakes-upma",
+      "name": "Cornflakes Upma",
+      "subtitle": "Crunchy, colourful & quick",
+      "video": {
+        "url": "https://www.pexels.com/download/video/34799727/",
+        "provider": "pexels",
+        "durationSeconds": 15,
+        "posterUrl": "https://www.pexels.com/download/video/34799727/"
+      },
+      "mealType": "breakfast",
+      "serves": 2,
+      "prepTimeMinutes": 10,
+      "cookTimeMinutes": 5,
+      "totalTimeMinutes": 15,
+      "tags": [
+        "breakfast",
+        "quick",
+        "vegetarian"
+      ],
+      "description": "A wholesome twist on everyday breakfast using Tauras Naturals Cornflakes.",
+      "ingredients": [
+        {
+          "name": "Cornflakes",
+          "quantity": 2,
+          "unit": "cups",
+          "productId": "50ba93d3-1773-48c0-8ba6-94e50c28d99f"
+        },
+        {
+          "name": "Pumpkin Seeds",
+          "quantity": 1,
+          "unit": "tbsp",
+          "productId": "68fec97a-83c9-44d9-a5a5-a45d15c634c7"
+        },
+        {
+          "name": "onion",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "green chilli",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "mixed vegetables",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "mustard seeds",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "cumin seeds",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "curry leaves",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "turmeric",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "oil",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "lemon juice",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        }
+      ],
+      "preparation": [
+        {
+          "step": 1,
+          "instruction": "Chop the onion, chilli and vegetables."
+        },
+        {
+          "step": 2,
+          "instruction": "Temper mustard, cumin and curry leaves in oil."
+        },
+        {
+          "step": 3,
+          "instruction": "Sauté onion and vegetables, then add turmeric and salt."
+        },
+        {
+          "step": 4,
+          "instruction": "Fold in cornflakes and cook for 2–3 minutes."
+        },
+        {
+          "step": 5,
+          "instruction": "Finish with lemon juice and pumpkin seeds."
+        }
+      ],
+      "productIds": [
+        "50ba93d3-1773-48c0-8ba6-94e50c28d99f",
+        "68fec97a-83c9-44d9-a5a5-a45d15c634c7"
+      ],
+      "shopProducts": [
+        {
+          "productId": "50ba93d3-1773-48c0-8ba6-94e50c28d99f",
+          "name": "Cornflakes",
+          "role": "featured ingredient"
+        },
+        {
+          "productId": "68fec97a-83c9-44d9-a5a5-a45d15c634c7",
+          "name": "Pumpkin Seeds",
+          "role": "featured ingredient"
+        }
+      ],
+      "isFeatured": true,
+      "isActive": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "recipe-seed-chaat",
+      "name": "Crunchy Seed Chaat",
+      "subtitle": "Four-seed crunch with a tangy finish",
+      "video": {
+        "url": "https://www.pexels.com/download/video/37848043/",
+        "provider": "pexels",
+        "durationSeconds": 15,
+        "posterUrl": "https://www.pexels.com/download/video/37848043/"
+      },
+      "mealType": "snack",
+      "serves": 2,
+      "prepTimeMinutes": 8,
+      "cookTimeMinutes": 5,
+      "totalTimeMinutes": 13,
+      "tags": [
+        "snack",
+        "chaat",
+        "quick",
+        "seed-powered"
+      ],
+      "description": "A bright, crunchy snack combining four Tauras Naturals edible seeds.",
+      "ingredients": [
+        {
+          "name": "Watermelon Seeds",
+          "quantity": 2,
+          "unit": "tbsp",
+          "productId": "297b5fe6-008a-468d-8807-1bd5f137c1d4"
+        },
+        {
+          "name": "Sunflower Seeds",
+          "quantity": 2,
+          "unit": "tbsp",
+          "productId": "327ea4be-019d-4a71-bca2-1bae9c497266"
+        },
+        {
+          "name": "Pumpkin Seeds",
+          "quantity": 2,
+          "unit": "tbsp",
+          "productId": "68fec97a-83c9-44d9-a5a5-a45d15c634c7"
+        },
+        {
+          "name": "Basil Seeds",
+          "quantity": 1,
+          "unit": "tbsp",
+          "productId": "ede8446e-e502-4a86-b6a5-bc6bb2f29a86"
+        },
+        {
+          "name": "cucumber",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "tomato",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "lemon juice",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "chaat masala",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "salt",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        }
+      ],
+      "preparation": [
+        {
+          "step": 1,
+          "instruction": "Toast watermelon, sunflower and pumpkin seeds lightly."
+        },
+        {
+          "step": 2,
+          "instruction": "Soak basil seeds for 10 minutes and drain."
+        },
+        {
+          "step": 3,
+          "instruction": "Combine vegetables and seeds."
+        },
+        {
+          "step": 4,
+          "instruction": "Add lemon juice, chaat masala and salt, then toss."
+        }
+      ],
+      "productIds": [
+        "297b5fe6-008a-468d-8807-1bd5f137c1d4",
+        "327ea4be-019d-4a71-bca2-1bae9c497266",
+        "68fec97a-83c9-44d9-a5a5-a45d15c634c7",
+        "ede8446e-e502-4a86-b6a5-bc6bb2f29a86"
+      ],
+      "shopProducts": [
+        {
+          "productId": "297b5fe6-008a-468d-8807-1bd5f137c1d4",
+          "name": "Watermelon Seeds",
+          "role": "featured ingredient"
+        },
+        {
+          "productId": "327ea4be-019d-4a71-bca2-1bae9c497266",
+          "name": "Sunflower Seeds",
+          "role": "featured ingredient"
+        },
+        {
+          "productId": "68fec97a-83c9-44d9-a5a5-a45d15c634c7",
+          "name": "Pumpkin Seeds",
+          "role": "featured ingredient"
+        },
+        {
+          "productId": "ede8446e-e502-4a86-b6a5-bc6bb2f29a86",
+          "name": "Basil Seeds",
+          "role": "featured ingredient"
+        }
+      ],
+      "isFeatured": true,
+      "isActive": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "recipe-energy-bowl",
+      "name": "Almond & Seed Energy Bowl",
+      "subtitle": "Creamy breakfast with a crunchy finish",
+      "video": {
+        "url": "https://www.pexels.com/download/video/38878017/",
+        "provider": "pexels",
+        "durationSeconds": 15,
+        "posterUrl": "https://www.pexels.com/download/video/38878017/"
+      },
+      "mealType": "breakfast",
+      "serves": 2,
+      "prepTimeMinutes": 5,
+      "cookTimeMinutes": 0,
+      "totalTimeMinutes": 5,
+      "tags": [
+        "breakfast",
+        "no-cook",
+        "high-fibre"
+      ],
+      "description": "A simple bowl built around nuts, seeds, fruit and yogurt.",
+      "ingredients": [
+        {
+          "name": "Almonds (Himalayan)",
+          "quantity": 2,
+          "unit": "tbsp",
+          "productId": "1e1b5f62-750b-4f9f-a8d6-4cc8c9a6f065"
+        },
+        {
+          "name": "Chia Seeds",
+          "quantity": 1,
+          "unit": "tbsp",
+          "productId": "e05f382a-058a-467b-8385-ed4e14cd886a"
+        },
+        {
+          "name": "Flax Seeds",
+          "quantity": 1,
+          "unit": "tbsp",
+          "productId": "6731611d-1522-4de9-8999-655451e16fc7"
+        },
+        {
+          "name": "yogurt",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "banana",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        },
+        {
+          "name": "honey",
+          "quantity": null,
+          "unit": "to taste",
+          "productId": null
+        }
+      ],
+      "preparation": [
+        {
+          "step": 1,
+          "instruction": "Add yogurt and banana to a bowl."
+        },
+        {
+          "step": 2,
+          "instruction": "Top with almonds, chia and flax."
+        },
+        {
+          "step": 3,
+          "instruction": "Drizzle with honey and serve chilled."
+        }
+      ],
+      "productIds": [
+        "1e1b5f62-750b-4f9f-a8d6-4cc8c9a6f065",
+        "e05f382a-058a-467b-8385-ed4e14cd886a",
+        "6731611d-1522-4de9-8999-655451e16fc7"
+      ],
+      "shopProducts": [
+        {
+          "productId": "1e1b5f62-750b-4f9f-a8d6-4cc8c9a6f065",
+          "name": "Almonds (Himalayan)",
+          "role": "featured ingredient"
+        },
+        {
+          "productId": "e05f382a-058a-467b-8385-ed4e14cd886a",
+          "name": "Chia Seeds",
+          "role": "featured ingredient"
+        },
+        {
+          "productId": "6731611d-1522-4de9-8999-655451e16fc7",
+          "name": "Flax Seeds",
+          "role": "featured ingredient"
+        }
+      ],
+      "isFeatured": true,
+      "isActive": true,
+      "sortOrder": 3
+    }
+   
+  ]
+}

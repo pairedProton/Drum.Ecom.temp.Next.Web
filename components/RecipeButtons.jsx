@@ -14,7 +14,7 @@ export function AddToCartMini() {
   );
 }
 
-export function ViewRecipesBtn() {
+export function ViewRecipesBtn({ recipe }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -26,7 +26,7 @@ export function ViewRecipesBtn() {
         VIEW FULL RECIPES
       </button>
       
-      {isOpen && <RecipeModal onClose={() => setIsOpen(false)} />}
+      {isOpen && <RecipeModal recipe={recipe} onClose={() => setIsOpen(false)} />}
     </>
   );
 }

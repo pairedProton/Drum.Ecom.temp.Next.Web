@@ -1,0 +1,197 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Authenticated",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/wishlist": {
+      "get": {
+        "summary": "wishlist",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "wishlist",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "wishlist",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "wishlist_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "product_id": "a9932a7c-d065-4f76-bcc6-beb8f356a84c"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/cart/items": {
+      "post": {
+        "summary": "add to cart",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "add_to_cart",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "product_id": "a9932a7c-d065-4f76-bcc6-beb8f356a84c",
+                "variant_id": "c3242197-2594-4efd-8464-bab59afdff82",
+                "quantity": 1
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/cart": {
+      "get": {
+        "summary": "get cart list",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "get_cart_list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "product_id": "6e5084e0-f83a-44ab-928d-2541adf06e67",
+                "variant_id": "bb39f529-3835-4623-9344-b85e5d5d3caa",
+                "quantity": 2
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/address": {
+      "post": {
+        "summary": "add-update address",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "add_update_address",
+        "tags": [
+          "address"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "id": "c39647b5-2a7a-4586-8e08-7921c8348610",
+                "name": "Vind",
+                "phone": "8989898899",
+                "email": "",
+                "address_line1": "ABC Street",
+                "address_line2": "",
+                "city": "Sicil",
+                "district": "Venom",
+                "state": "Nowhere",
+                "postal_code": "909090",
+                "country": "India",
+                "landmark": "ABC landmark",
+                "is_default": true
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/address/c39647b5-2a7a-4586-8e08-7921c8348610": {
+      "get": {
+        "summary": "get address by id or all without id",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "get_address_by_id_or_all_without_id",
+        "tags": [
+          "address"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "delete address",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "delete_address",
+        "tags": [
+          "address"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "<<url>>"
+    }
+  ],
+  "tags": [
+    {
+      "name": "address"
+    }
+  ],
+  "x-hoppscotch-folder-tags": "slash",
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

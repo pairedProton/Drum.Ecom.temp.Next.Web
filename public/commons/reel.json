@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "section": "videoProductCarousel",
+  "description": "Video-led product cards for the Tauras Naturals homepage. Each video card is linked to exactly one catalog product by its top-level product ID.",
+  "display": {
+    "showVideo": true,
+    "showProduct": true,
+    "showPrice": true,
+    "showMrp": true,
+    "showDiscount": true,
+    "showAddButton": true,
+    "currency": "INR"
+  },
+  "items": [
+    {
+      "id": 1,
+      "title": "Crunchy Makhana Snack",
+      "subtitle": "Light, crunchy & perfect for everyday snacking",
+      "vid": "https://www.pexels.com/download/video/34799727/",
+      "product": {
+        "id": "bf476cbd-9e9d-40f3-9a8c-71202733a139",
+        "name": "Makhana",
+        "subtitle": "Guilt-Free Snacking",
+        "price": 185.0,
+        "mrp": 231.0,
+        "discount": 20,
+        "size": "250g",
+        "image": "https://res.cloudinary.com/dwazgax0u/image/upload/v1784630982/ghee_yetlkc.png"
+      }
+    },
+    {
+      "id": 2,
+      "title": "California Almond Energy Bowl",
+      "subtitle": "A simple nutty boost for busy mornings",
+      "vid": "https://www.pexels.com/download/video/37848043/",
+      "product": {
+        "id": "2bf3e868-152a-4dff-85ea-4fc12115d2cb",
+        "name": "Almonds (California)",
+        "subtitle": "Daily Energy",
+        "price": 245.0,
+        "mrp": 306.0,
+        "discount": 20,
+        "size": "250g",
+        "image": "https://res.cloudinary.com/dwazgax0u/image/upload/v1784630982/ghee_yetlkc.png"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Cornflakes Breakfast Bowl",
+      "subtitle": "Crispy, quick & easy for everyday breakfast",
+      "vid": "https://www.pexels.com/download/video/38878017/",
+      "product": {
+        "id": "50ba93d3-1773-48c0-8ba6-94e50c28d99f",
+        "name": "Cornflakes",
+        "subtitle": "Breakfast Staple",
+        "price": 95.0,
+        "mrp": 119.0,
+        "discount": 20,
+        "size": "250g",
+        "image": "https://res.cloudinary.com/dwazgax0u/image/upload/v1784630982/ghee_yetlkc.png"
+      }
+    }
+  ]
+}

@@ -1,11 +1,21 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
-export default function RecipeVideo() {
+export default function RecipeVideo({ videoUrl }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef(null);
 
+  // Reset playback when video URL changes (recipe navigation)
+  useEffect(() => {
+    setIsPlaying(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+  }, [videoUrl]);
+
   const togglePlay = () => {
+    if (!videoRef.current) return;
     if (isPlaying) {
       videoRef.current.pause();
     } else {
@@ -16,14 +26,20 @@ export default function RecipeVideo() {
 
   return (
     <div className="relative w-64 h-[450px] sm:w-72 sm:h-[500px] rounded-[40px] overflow-hidden shadow-xl drop-shadow-lg flex-shrink-0 z-20">
-      <video
-        ref={videoRef}
-        src="https://www.pexels.com/download/video/34799727/"
-        className="w-full h-full object-cover object-center"
-        loop
-        muted
-        playsInline
-      />
+      {videoUrl ? (
+        <video
+          ref={videoRef}
+          src={videoUrl}
+          className="w-full h-full object-cover object-center"
+          loop
+          muted
+          playsInline
+        />
+      ) : (
+        <div className="w-full h-full bg-brown/10 flex items-center justify-center text-brown/40 font-bold text-center">
+          Video<br/>Coming Soon
+        </div>
+      )}
       
       {/* Play Button Overlay */}
       {!isPlaying && (
@@ -39,7 +55,7 @@ export default function RecipeVideo() {
         </div>
       )}
       
-      {/* Pause overlay hidden area just to pause when clicking anywhere */}
+      {/* Pause overlay */}
       {isPlaying && (
         <div className="absolute inset-0 cursor-pointer" onClick={togglePlay} />
       )}

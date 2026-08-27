@@ -1,0 +1,59 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Auth",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "summary": "login",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "phone": "8989898989",
+                "password": "Ru@123"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "summary": "register",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "first_name": "Vinay",
+                "last_name": "Precy",
+                "email": "vinay@gmail.com",
+                "phone": "8282828282",
+                "password": "Vinay@123"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "<<url>>"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import ReviewsAnimation from "./ReviewsAnimation";
 import ReviewsSwiper from "./ReviewsSwiper";
 
-export default function ReviewsSection() {
+export default function ReviewsSection({ productId }) {
   return (
     <section className="bg-background w-full pt-32 pb-16 relative z-10">
       <ReviewsAnimation />
@@ -16,7 +16,7 @@ export default function ReviewsSection() {
           </a>
         </div>
 
-        <ReviewsSwiper />
+        <ReviewsSwiper productId={productId} />
         
       </div>
     </section>
